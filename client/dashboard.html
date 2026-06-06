@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Task Manager Dashboard</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#f4f4f4;
+  margin:0;
+  padding:20px;
+}
+
+.container{
+  max-width:700px;
+  margin:auto;
+}
+
+h1{
+  text-align:center;
+  color:#2563eb;
+}
+
+.task-box{
+  display:flex;
+  gap:10px;
+}
+
+input{
+  flex:1;
+  padding:10px;
+}
+
+button{
+  padding:10px 15px;
+  background:#2563eb;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+
+.task{
+  background:white;
+  margin-top:10px;
+  padding:10px;
+  border-radius:5px;
+  display:flex;
+  justify-content:space-between;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Task Manager</h1>
+
+<div class="task-box">
+<input id="taskInput" placeholder="Enter Task">
+<button onclick="addTask()">Add</button>
+</div>
+
+<div id="taskList"></div>
+
+</div>
+
+<script>
+function addTask(){
+
+const taskText =
+document.getElementById("taskInput").value;
+
+if(taskText==="") return;
+
+const task=document.createElement("div");
+
+task.className="task";
+
+task.innerHTML=
+`
+<span>${taskText}</span>
+<button onclick="this.parentElement.remove()">
+Delete
+</button>
+`;
+
+document.getElementById("taskList")
+.appendChild(task);
+
+document.getElementById("taskInput").value="";
+}
+</script>
+
+</body>
+</html>
